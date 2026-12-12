@@ -3,106 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task manager</title>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>Task-manager</h1>
+    <header class="site-header">
+        <a class="brand" href="#dashboard" aria-label="Task manager home">
+            <span>Task manager</span>
+        </a>
 
-        <nav>
-            <a href="#dashbord">Dashboard</a>
-            <a href="#mytask">My Taks</a>
-            <a href="#categories">Categories</a>
-            <a href="#about">About</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link nav-link-current" href="#dashboard">Dashboard</a>
+            <a class="nav-link" href="#mytask">My Tasks</a>
+            <a class="nav-link" href="#categories">Categories</a>
+            <a class="nav-link" href="#about">About</a>
         </nav>
+
+        <div class="profile">
+            <img src="asset/known.jpg" alt="User profile" class="profile-image">
+            <span>Hello, User</span>
+        </div>
     </header>
-<img src="https://tse4.mm.bing.net/th/id/OIP.6P5tCAGJFIIpueH3KYPPGQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="pic">
-    <main>
-        <section>
-            <section>
-                <h2>Dashboard Overview</h2>
-                <p>Welocme to Task!</p>
-                <ul>
-                    <li>Total Tasks: 15</li>
-                    <li>Completed Tasks: 7</li>
-                    <li>Pending Tasks: 5</li>
-                    <li>Overdue Tasks: 3</li>
+
+    <main class="page-content">
+        <section class="overview-layout" >
+            <section class="dashboard panel" >
+                <div class="welcome-copy">
+
+                    <h1 id="dashboard">Welcome to Task manager!</h1>
+                    
+                </div>
+
+                <ul class="stats-grid" aria-label="Task summary">
+                    <li class="stat-card stat-total">
+                      
+                        <strong>15</strong>
+                        <span>Total Tasks</span>
+                    </li>
+                    <li class="stat-card stat-done">
+                        
+    
+                        <strong>7</strong>
+                        <span>Completed</span>
+                    </li>
+                    <li class="stat-card stat-pending">
+                        
+                        <strong>5</strong>
+                        <span>Pending</span>
+                    </li>
+                    <li class="stat-card stat-overdue">
+                        
+                        <strong>3</strong>
+                        <span>Overdue</span>
+                    </li>
                 </ul>
             </section>
 
-            <section>
-                <form>
-                    <label for="task">Task title: </label>
-                    <input type="text" id="task" name="Task title" required><br><br>
+            <section class="create-panel panel" >
+                <h2 id="create-heading" class="section-heading">
+                    
+                    
+                    Create a new task
+                </h2>
 
-                    <label for="description">Description:</label><br><br>
-                    <textarea rows="10" cols="50"
-                        style="resize: none;"
-                        id="description"
-                        placeholder="Describe your task"
-                        name="description">
+                <form class="task-form">
+                    <div class="form-field">
+                        <label for="task">Task title:</label>
+                        <input type="text" id="task" name="task-title"
+                               placeholder="Enter task title" required>
+                    </div>
 
-                    </textarea><br><br>
+                    <div class="form-field">
+                        <label for="description">Description:</label>
+                        <textarea rows="3" id="description" name="description"
+                                  placeholder="Describe your task..."></textarea>
+                    </div>
 
-                    <label for="due-date">Due Date:</label>
-                    <input type="date" id="due-date" name="due-date" required>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="due-date">Due Date:</label>
+                            <input type="date" id="due-date" name="due-date" required>
+                        </div>
 
-                    <label for="priority">Priority:</label>
-                    <select id="priority" name="priority">
-                        <option value="">Select Priority</option>
-                        <option value="low-priority">Low</option>
-                        <option value="medium-priority">Medium</option>
-                        <option value="high-priority">High</option>
-                    </select>
+                        <div class="form-field">
+                            <label for="priority">Priority:</label>
+                            <select id="priority" name="priority">
+                                <option value="">Select Priority</option>
+                                <option value="low-priority">Low</option>
+                                <option value="medium-priority">Medium</option>
+                                <option value="high-priority">High</option>
+                            </select>
+                        </div>
 
-                    <label for="category">Category:</label>
-                    <select id="category" name="category">
-                        <option value="">Select category</option>
-                        <option value="Personal">Personal</option>
-                        <option value="Education">Education</option>
-                        <option value="Work">Work</option>
-                        <option value="Health">Health</option>
-                        <option value="Other">Other</option>
-                    </select>
+                        <div class="form-field">
+                            <label for="category">Category:</label>
+                            <select id="category" name="category">
+                                <option value="">Select category</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Education">Education</option>
+                                <option value="Work">Work</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
 
-                    <label for="status">Status:</label>
-                    <select id="status" name="status">
-                        <option value="">Current Status</option>
-                        <option value="pending">Pending</option>
-                        <option value="in-progress">In Progress</option>
-                        <option value="completed">Completed</option>
-                    </select>
+                        <div class="form-field">
+                            <label for="status">Status:</label>
+                            <select id="status" name="status">
+                                <option value="">Current Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
 
-                    <br>
-                    <input type="checkbox" id="remainder" name="remainder">
-                    <label for="remainder">Set remainder</label>
+                    <label class="checkbox-field" for="reminder">
+                        <input type="checkbox" id="reminder" name="reminder">
+                        Set reminder
+                    </label>
 
-                    <button type="submit">Create Task</button>
+                    <button class="button button-primary create-button" type="submit">
+                         Create Task
+                    </button>
                 </form>
             </section>
+
+          
         </section>
 
-        <section id="mytask">
-            <h2>My Tasks</h2>
+        <section class="tasks-section panel" id="mytask" aria-labelledby="tasks-heading">
+            <div class="section-title-row">
+                <h2 id="tasks-heading" class="section-heading"> My Tasks</h2>
+            </div>
 
-            <form>
-                <label for="task-search">Tasks:</label>
-                <input type="text" id="task-search" placeholder="search by task name" name="task-search">
+            <form class="filter-bar">
+                <label class="visually-hidden" for="task-search">Search tasks</label>
+                <input type="search" id="task-search" name="task-search"
+                       placeholder="Search by task name...">
 
-                <!----<label for="filter-date">Date:</label>
-                <input type="date" id="filter-date">
-
-               <label>Priority:</label>
-                <select>
-                    <option value="">All</option>
-                    <option value="low-priority">Low</option>
-                    <option value="medium-priority">Medium</option>
-                    <option value="high-priority">High</option>
-                </select>-->
-
-                <label for="category-filter">Category:</label>
-                <select id="category-filter" name="Catergory">
-                    <option value="">All categories</option>
+                <label class="visually-hidden" for="category-filter">Category</label>
+                <select id="category-filter" name="category-filter">
+                    <option value="">All Categories</option>
                     <option value="Personal">Personal</option>
                     <option value="Education">Education</option>
                     <option value="Work">Work</option>
@@ -110,151 +152,182 @@
                     <option value="Other">Other</option>
                 </select>
 
-                <label for="status-filter">Status:</label>
-                <select id="status-filter">
-                    <option value="">All statuses</option>
+                <label class="visually-hidden" for="status-filter">Status</label>
+                <select id="status-filter" name="status-filter">
+                    <option value="">All Statuses</option>
                     <option value="pending">Pending</option>
                     <option value="in-progress">In Progress</option>
                     <option value="completed">Completed</option>
                 </select>
 
-                <button type="submit">Filter</button>
+                <button class="button button-filter" type="submit">Filter</button>
             </form>
 
-           <table >
-    <caption>My taskes</caption>
-    <tr>
-        <th>Task title</th>
-        <th>Description</th>
-        <th>Due date</th>
-        <th>Priority</th>
-        <th>Category</th>
-        <th>Current status</th>
-        <th>Completion</th>
-        <th colspan="2">Actions</th>
-    </tr>
-    <tr>
-        <td>Water the plants</td>
-        <td>Water the flowers in the garden.</td>
-        <td>18-12-2026</td>
-        <td>Low</td>
-        <td>Personal</td>
-        <td>Pending</td>
-        <td>
-            <input type="checkbox" id="complete-study" name="complete-study">
-            <label for="complete-study">Completed</label>
-        </td>
-        <td><button>Edit</button></td>
-        <td><button>Delete</button></td>
-    </tr>
-    <tr>
-        <td>Review science notes</td>
-        <td>Study notes for the science quiz.</td>
-        <td>19-12-2026</td>
-        <td>High</td>
-        <td>Education</td>
-        <td>In progress</td>
-        <td>
-            <input type="checkbox" id="complete-study" name="complete-study">
-            <label for="complete-study">Completed</label>
-        </td>
-        <td><button>Edit</button></td>
-        <td><button>Delete</button></td>
-    </tr>
-    <tr>
-        <td>Prepare lunch</td>
-        <td>Make lunch for tomorrow.</td>
-        <td>20-12-2026</td>
-        <td>Medium</td>
-        <td>Personal</td>
-        <td>Pending</td>
-        <td>
-            <input type="checkbox" id="complete-study" name="complete-study">
-            <label for="complete-study">Completed</label>
-        </td>
-        <td><button>Edit</button></td>
-        <td><button>Delete</button></td>
-    </tr>
-    <tr>
-        <td>Complete reading assignment</td>
-        <td>Read the assigned story and answer the questions.</td>
-        <td>21-12-2026</td>
-        <td>High</td>
-        <td>Education</td>
-        <td>In progress</td>
-        <td>
-            <input type="checkbox" id="complete-study" name="complete-study">
-            <label for="complete-study">Completed</label>
-        </td>
-        <td><button>Edit</button></td>
-        <td><button>Delete</button></td>
-    </tr>
-    <tr>
-        <td>Clean the workspace</td>
-        <td>Organize the desk and put away supplies.</td>
-        <td>22-12-2026</td>
-        <td>Medium</td>
-        <td>Work</td>
-        <td>Pending</td>
-        <td>
-            <input type="checkbox" id="complete-study" name="complete-study">
-            <label for="complete-study">Completed</label>
-        </td>
-        <td><button>Edit</button></td>
-        <td><button>Delete</button></td>
-    </tr>
-</table>
+            <div class="table-wrap">
+                <table class="tasks-table">
+                    <caption>My tasks</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Task title</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Due date</th>
+                            <th scope="col">Priority</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Current status</th>
+                            <th scope="col">Completion</th>
+                            <th scope="col" colspan="2">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Task title">Water the plants</td>
+                            <td data-label="Description">Water the flowers in the garden.</td>
+                            <td data-label="Due date">18-12-2026</td>
+                            <td data-label="Priority"><span class="badge priority-low">Low</span></td>
+                            <td data-label="Category">Personal</td>
+                            <td data-label="Current status"><span class="badge status-pending">Pending</span></td>
+                            <td data-label="Completion">
+                                <label class="completion-label" for="complete-water">
+                                    <input type="checkbox" id="complete-water" name="complete-water">
+                                    Completed
+                                </label>
+                            </td>
+                            <td data-label="Edit"><button class="button button-edit" type="button">Edit</button></td>
+                            <td data-label="Delete"><button class="button button-delete" type="button">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Task title">Review science notes</td>
+                            <td data-label="Description">Study notes for the science quiz.</td>
+                            <td data-label="Due date">19-12-2026</td>
+                            <td data-label="Priority"><span class="badge priority-high">High</span></td>
+                            <td data-label="Category">Education</td>
+                            <td data-label="Current status"><span class="badge status-progress">In progress</span></td>
+                            <td data-label="Completion">
+                                <label class="completion-label" for="complete-review">
+                                    <input type="checkbox" id="complete-review" name="complete-review">
+                                    Completed
+                                </label>
+                            </td>
+                            <td data-label="Edit"><button class="button button-edit" type="button">Edit</button></td>
+                            <td data-label="Delete"><button class="button button-delete" type="button">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Task title">Prepare lunch</td>
+                            <td data-label="Description">Make lunch for tomorrow.</td>
+                            <td data-label="Due date">20-12-2026</td>
+                            <td data-label="Priority"><span class="badge priority-medium">Medium</span></td>
+                            <td data-label="Category">Personal</td>
+                            <td data-label="Current status"><span class="badge status-pending">Pending</span></td>
+                            <td data-label="Completion">
+                                <label class="completion-label" for="complete-lunch">
+                                    <input type="checkbox" id="complete-lunch" name="complete-lunch">
+                                    Completed
+                                </label>
+                            </td>
+                            <td data-label="Edit"><button class="button button-edit" type="button">Edit</button></td>
+                            <td data-label="Delete"><button class="button button-delete" type="button">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Task title">Complete reading assignment</td>
+                            <td data-label="Description">Read the assigned story and answer the questions.</td>
+                            <td data-label="Due date">21-12-2026</td>
+                            <td data-label="Priority"><span class="badge priority-high">High</span></td>
+                            <td data-label="Category">Education</td>
+                            <td data-label="Current status"><span class="badge status-progress">In progress</span></td>
+                            <td data-label="Completion">
+                                <label class="completion-label" for="complete-reading">
+                                    <input type="checkbox" id="complete-reading" name="complete-reading">
+                                    Completed
+                                </label>
+                            </td>
+                            <td data-label="Edit"><button class="button button-edit" type="button">Edit</button></td>
+                            <td data-label="Delete"><button class="button button-delete" type="button">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Task title">Clean the workspace</td>
+                            <td data-label="Description">Organize the desk and put away supplies.</td>
+                            <td data-label="Due date">22-12-2026</td>
+                            <td data-label="Priority"><span class="badge priority-medium">Medium</span></td>
+                            <td data-label="Category">Work</td>
+                            <td data-label="Current status"><span class="badge status-pending">Pending</span></td>
+                            <td data-label="Completion">
+                                <label class="completion-label" for="complete-work">
+                                    <input type="checkbox" id="complete-work" name="complete-work">
+                                    Completed
+                                </label>
+                            </td>
+                            <td data-label="Edit"><button class="button button-edit" type="button">Edit</button></td>
+                            <td data-label="Delete"><button class="button button-delete" type="button">Delete</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
+        <section class="categories-panel panel" id="categories">
+                    
+                <h2 id="categories-heading" class="section-heading">Task Categories</h2>
 
-      <section id="categories">
-    <h2>Task Categories</h2>
-    <article>
-        <h3>Personal</h3>
-        <p>Daily activities and Personal responsiblities.</p>
-        <p>example:Organizing your desk</p>
-    </article>
-    <article>
-        <h3>Education</h3>
-        <p>Assignments,studying and academic activities.</p>
-        <p>example:Practicing math problems</p>
-    </article>
-    <article>
-        <h3>Work</h3>
-        <p>professional tasks and work related.</p>
-        <p>example:Replying to work emails</p>
-    </article>
-    <article>
-        <h3>Health</h3>
-        <p>fitness,exercise</p>
-        <p>example:Doing a short stretch</p>
-    </article>
-    <article>
-        <h3>Other</h3>
-        <p>Activities that do not belong to other categories.</p>
-        <p>example:Planning a weekend trip</p>
-    </article>
-</section>
+                <div class="category-grid">
+                    <article class="category-card category-personal">
+                        
+                        <h3>Personal</h3>
+                        <p>Daily activities and personal responsibilities.</p>
+                        <p>Example: Organizing your desk</p>
+                    </article>
 
-        <section id="about">
-            <h2>About Task manager</h2>
-            <p>Task manager is a personal task management application designed to help users to organize their daily activities,responsiblities and track progress.</p>
+                    <article class="category-card category-education">
+                        
+                        <h3>Education</h3>
+                        <p>Assignments, studying and academic activities.</p>
+                        <p>Example: Practicing math problems</p>
+                    </article>
+
+                    <article class="category-card category-work">
+                       
+                        <h3>Work</h3> 
+                        <p>Professional and work-related tasks.</p>
+                        <p>Example: Replying to work emails</p>
+                    </article>
+
+                    <article class="category-card category-health">
+                        
+                        <h3>Health</h3>
+                        <p>Fitness and exercise.</p>
+                        <p>Example: Doing a short stretch</p>
+                    </article>
+
+                    <article class="category-card category-other">
+                        
+                        <h3>Other</h3>
+                        <p>Activities that do not belong to other categories.</p>
+                        <p>Example: Planning a weekend trip</p>
+                    </article>
+                </div>
+            </section>
+
+        <section class="about-section panel" id="about" >
+            <div>
+               
+                <h2 id="about-heading" class="section-heading">About Task manager</h2>
+                <p>Task manager is a personal task management application designed to help users organize their daily activities, responsibilities and track progress.</p>
+            </div>
+            
+            
         </section>
     </main>
 
-    <footer>
-        
-        <h2>Task-manager</h2>
-        <p>Developed by Megfira Faris </p>
-        <p>
-            Github:
-            <a href="https://github.com/Me-bintfaris">Me-bintfaris</a>
-        </p>
-        <a>
-            Contact:
-            <a href="mailto:megfirafaris5210@gmail.com">send email</a>
-        </a>
-        <p>&copy 2026  All rights reserved.</p>
-        <p>Terms Policy</p>
+    <footer class="site-footer">
+        <a class="footer-brand" href="#dashboard"> Task manager</a>
+        <p>Developed by Megfira Faris</p>
+        <div class="footer-links">
+            <a href="https://github.com/Me-bintfaris">GitHub</a>
+            <a href="mailto:megfirafaris5210@gmail.com">Send email</a>
+        </div>
+        <p>&copy; 2026 All rights reserved.</p>
+        <a href="#about">Terms Policy</a>
     </footer>
 </body>
-</html>
