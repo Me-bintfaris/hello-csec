@@ -1,0 +1,348 @@
+/* Main application */
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.app {
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 16px auto;
+  background: #99a9c3;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Navbar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #6691c9;
+  padding: 14px 5%;
+
+  border-bottom: 1px solid #7cace7;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: #aa99ff;
+  border-radius: 10px;
+
+  font-size: 20px;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.navbar > span {
+  color: #c2cede;
+  font-size: 14px;
+}
+
+/* Header banner */
+
+.hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 24px 5% 0;
+  padding: 30px;
+
+  min-height: 190px;
+
+  background: linear-gradient(
+    120deg,
+    
+   #254f80
+  );
+
+  border-radius: 20px;
+}
+
+.eyebrow {
+  color: #b9aaff;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  margin: 0 0 10px;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+
+  color: white;
+
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+}
+
+.hero-text > p:last-child {
+  margin: 0;
+
+  color: #d8e1f2;
+  font-size: 18px;
+}
+;
+
+
+/* Main container */
+
+.container {
+  padding: 0 5% 36px;
+}
+
+/* Search bar */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin: 22px 0;
+
+  padding: 15px 18px;
+
+  background: #202c3c;
+
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.search-bar input {
+  width: 100%;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: white;
+  font-size: 16px;
+}
+
+.search-bar input::placeholder {
+  color: #aab9cc;
+}
+
+.search-bar:focus-within {
+  border-color: #aa99ff;
+}
+
+/* Search icon */
+
+.search-icon {
+  position: relative;
+
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  border: 2px solid #aab9cc;
+  border-radius: 50%;
+}
+
+.search-icon::after {
+  content: "";
+
+  position: absolute;
+
+  right: -6px;
+  bottom: -3px;
+
+  width: 8px;
+  height: 2px;
+
+  background: #aab9cc;
+
+  transform: rotate(45deg);
+}
+
+/* Students heading */
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 16px;
+}
+
+.list-heading h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.list-heading span {
+  color: #010306;
+  font-size: 14px;
+}
+
+/* Student grid */
+
+.student-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 16px;
+}
+
+
+.student-card {
+  min-width: 0;
+
+  background: #202c3c;
+
+  border: 1px solid #334155;
+  border-radius: 16px;
+
+  padding: 16px;
+
+  box-shadow: 0 3px 0 #263448;
+
+  transition: transform 0.2s;
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+}
+
+
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 15px;
+}
+
+
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  font-size: 36px;
+  overflow: hidden;
+}
+
+
+
+.student-info {
+  min-width: 0;
+}
+
+.student-info h3 {
+  margin: 0 0 7px;
+
+  font-size: 19px;
+  color: #f1f5f9;
+}
+
+
+
+.course {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  
+  color: #ece7ec;
+
+  border-radius: 00px;
+
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Card details */
+
+.card-details {
+  border-top: 1px solid #344357;
+
+  padding-top: 12px;
+}
+
+.email {
+  margin: 0 0 12px;
+
+  color: #b7c5d8;
+
+  font-size: 14px;
+
+  overflow-wrap: anywhere;
+}
+
+.student-id {
+  margin: 0;
+
+  color: #aab9cc;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .student-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .app {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .navbar > span {
+    font-size: 12px;
+  }
+}
